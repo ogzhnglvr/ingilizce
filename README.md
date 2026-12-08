@@ -1,10 +1,11 @@
 # İngilizce Pratik
 
-Telefonda da çalışan kişisel İngilizce çalışma uygulaması.
+Telefonda da çalışan, Duolingo tarzı kişisel İngilizce çalışma uygulaması.
 
-- **Kelime:** Aralıklı tekrarla 230 sık kullanılan kelime. Bildiğin kelimeleri işaretleyip listesini ve sayısını görebilirsin.
-- **Kalıplar:** Günlük, iş ve toplantı dilinden 62 kalıp, kartlarla çalışma.
-- **Okuma:** A2–B1 seviyesinde metinler, önemli kelimeler ve sorular.
-- **Dinleme:** Farklı aksanlarda seslendirilen diyaloglar, hız ayarı, gizlenebilir metin ve sorular.
+- **Kelime:** En sık kullanılan ~3200 kelime. Her derste yeni kelimeler ve tekrar zamanı gelenler; seçmeli, dinleme, boşluk doldurma, yazma ve eşleştirme alıştırmaları. Doğru bildikçe kelimeler 1, 2, 4, 7, 14, 30, 60 gün arayla tekrar gelir; 7. başarılı tekrardan sonra "öğrenildi" sayılır. Bilinen kelimeler hızlıca işaretlenebilir, kendi kelimelerini ekleyebilirsin.
+- **Kalıplar:** 300'ü aşkın kalıp (günlük, iş, toplantı, e-posta, teknik destek, seyahat, deyimler…); dinleyip cümle kurma dahil ders formatında.
+- **Dinleme:** BBC Learning English ve VOA Learning English'in resmi oynatma listeleri seviyelere göre (gerçek insan sesi) + podcast bağlantıları + cihaz sesiyle okunan pratik diyaloglar.
+- **Okuma:** A2–B1 metinler ve sorular.
+- XP, günlük hedef ve gün serisi.
 
-İlerleme tarayıcıda saklanır (Ayarlar bölümünden yedeklenebilir). İçerik `data.js` dosyasındadır; yeni kelime, metin veya diyalog eklemek için bu dosyayı düzenlemek yeterli.
+İlerleme tarayıcıda saklanır (Ayarlar › Yedekleme). İçerik dosyaları: `words.js`, `phrases.js`, `data.js`.

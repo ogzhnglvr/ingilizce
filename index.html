@@ -8,56 +8,59 @@
 <meta name="theme-color" content="#1f4e79">
 <title>İngilizce Pratik</title>
 <style>
-:root{--bg:#f4f6f9;--card:#fff;--ink:#1c2430;--mut:#6b7684;--pri:#1f4e79;--pri2:#e6eef7;--ok:#1e8e5a;--okbg:#e5f5ec;--bad:#c0392b;--badbg:#fbe9e7;--warn:#b7791f;--line:#e2e6ec;--r:14px}
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1c2430;--mut:#6b7684;--pri:#1f4e79;--pri2:#e6eef7;--ok:#1e8e5a;--okbg:#e3f5ea;--bad:#c0392b;--badbg:#fbe9e7;--warn:#b7791f;--gold:#e0a100;--line:#e2e6ec;--r:14px}
 @media (prefers-color-scheme:dark){:root{--bg:#11161d;--card:#1a212b;--ink:#e8edf3;--mut:#93a0b0;--pri:#6ea8e0;--pri2:#1f2d3d;--ok:#4cc38a;--okbg:#173326;--bad:#ef7b6e;--badbg:#3a1d1a;--line:#2a3340}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 12px) 16px 8px;display:flex;align-items:center;gap:8px}
-header h1{font-size:20px;margin:0;flex:1}
+header h1{font-size:20px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 main{padding:4px 16px calc(96px + env(safe-area-inset-bottom));max-width:680px;margin:0 auto}
 nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
 nav button{flex:1;background:none;border:0;padding:8px 0 10px;color:var(--mut);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 nav button .i{font-size:20px;line-height:1.2}
 nav button.on{color:var(--pri);font-weight:600}
+body.inlesson nav,body.inlesson header{display:none}
+body.inlesson main{padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:calc(190px + env(safe-area-inset-bottom))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.stat b{display:block;font-size:26px;line-height:1.1}
+.stat b{display:block;font-size:24px;line-height:1.1}
 .stat span{color:var(--mut);font-size:13px}
-.btn{border:0;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:600;cursor:pointer;background:var(--pri);color:#fff}
-.btn.sec{background:var(--pri2);color:var(--pri)}
-.btn.ok{background:var(--ok);color:#fff}
-.btn.bad{background:var(--bad);color:#fff}
-.btn.ghost{background:none;color:var(--pri);padding:8px 10px}
+.btn{border:0;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.sec{background:var(--pri2);color:var(--pri);box-shadow:none}
+.btn.ok{background:var(--ok)}
+.btn.bad{background:var(--bad)}
+.btn.ghost{background:none;color:var(--pri);padding:8px 10px;box-shadow:none}
 .btn.block{width:100%}
 .btn:disabled{opacity:.45}
 .mut{color:var(--mut)}
 .sm{font-size:13px}
-h2{font-size:18px;margin:8px 0 10px}
+h2{font-size:20px;margin:6px 0 12px}
 h3{font-size:16px;margin:0 0 6px}
-.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--pri2);color:var(--pri);font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--pri2);color:var(--pri);font-weight:700;white-space:nowrap}
 .tag.ok{background:var(--okbg);color:var(--ok)}
+.tag.gold{background:#fff4d6;color:#9a6b00}
 .list .item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .list .item:last-child{border-bottom:0}
-.list .item .t{flex:1}
-.flash{text-align:center;padding:28px 16px;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.flash .w{font-size:32px;font-weight:700}
-.flash .m{font-size:20px;color:var(--ok);font-weight:600}
-.flash .ex{color:var(--mut);font-style:italic}
+.list .item .t{flex:1;min-width:0}
 .spk{border:0;background:var(--pri2);color:var(--pri);border-radius:99px;width:40px;height:40px;font-size:18px;cursor:pointer;flex:none}
-.btns3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--pri)}
-input[type=search],select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+.spk.big{width:64px;height:64px;font-size:28px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+input[type=search],input[type=text],select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:17px}
+input[type=text]:focus{outline:none;border-color:var(--pri)}
 .seg{display:flex;background:var(--pri2);border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
-.seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;color:var(--pri);font-weight:600;font-size:14px;cursor:pointer}
+.seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:9px;color:var(--pri);font-weight:600;font-size:14px;cursor:pointer}
 .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .text{white-space:pre-wrap;font-size:17px;line-height:1.65}
 .q{margin:14px 0 4px;font-weight:600}
-.opt{display:block;width:100%;text-align:left;padding:11px 12px;margin:6px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);font-size:17px;cursor:pointer}
+.opt.sel{border-color:var(--pri);background:var(--pri2)}
 .opt.right{background:var(--okbg);border-color:var(--ok)}
 .opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.opt:disabled{cursor:default}
 .line{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
 .line:last-child{border-bottom:0}
 .line .who{font-weight:700;min-width:18px;color:var(--pri)}
@@ -66,416 +69,56 @@ input[type=search],select{width:100%;padding:11px 12px;border-radius:12px;border
 .blur .tx{filter:blur(6px);cursor:pointer;user-select:none}
 .blur .tx.show{filter:none}
 .line.playing{background:var(--pri2);border-radius:8px}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 10px;margin:3px;font-size:14px;background:var(--card)}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}
+.chip{display:inline-block;border:2px solid var(--line);border-radius:12px;padding:6px 12px;margin:4px;font-size:15px;background:var(--card);cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--okbg);border-color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
 .toast.on{opacity:1}
 label.set{display:block;margin:10px 0 4px;font-weight:600;font-size:14px}
 .center{text-align:center}
+/* Ders ekranı */
+.ltop{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ltop .x{border:0;background:none;font-size:26px;color:var(--mut);cursor:pointer;padding:0 4px}
+.ltop .bar{flex:1;height:14px}
+.prompt{font-size:14px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;margin:4px 0 10px}
+.big{font-size:30px;font-weight:800;line-height:1.2;margin:6px 0}
+.intro{text-align:center;padding:22px 14px}
+.intro .m{font-size:22px;color:var(--ok);font-weight:700;margin:8px 0}
+.intro .ex{color:var(--mut);font-style:italic;margin-top:8px}
+.newbadge{display:inline-block;background:#7b5cff;color:#fff;font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;letter-spacing:.5px}
+.feedback{position:fixed;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:20}
+.feedback.good{background:var(--okbg);border-color:var(--ok)}
+.feedback.badf{background:var(--badbg);border-color:var(--bad)}
+.feedback .fh{font-weight:800;font-size:19px;margin-bottom:4px}
+.feedback.good .fh{color:var(--ok)}
+.feedback.badf .fh{color:var(--bad)}
+.feedback .inner{max-width:680px;margin:0 auto}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:8px 0;border-bottom:2px solid var(--line);margin-bottom:14px}
+.tile{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;padding:7px 12px;background:var(--card);font-size:17px;cursor:pointer;color:var(--ink)}
+.tile.used{visibility:hidden}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pairs .opt{text-align:center;margin:0;padding:12px 8px;font-size:15px}
+.pairs .opt.done{opacity:.25}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+iframe.yt{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
 </style>
 </head>
 <body>
-<header><h1 id="ttl">İngilizce Pratik</h1><button class="btn ghost" id="backBtn" style="display:none">‹ Geri</button></header>
+<header><button class="btn ghost" id="backBtn" style="display:none">‹</button><h1 id="ttl">İngilizce Pratik</h1></header>
 <main id="app"></main>
 <nav id="nav">
  <button data-tab="home"><span class="i">🏠</span>Ana sayfa</button>
  <button data-tab="words"><span class="i">🧠</span>Kelime</button>
  <button data-tab="phrases"><span class="i">💬</span>Kalıplar</button>
- <button data-tab="reading"><span class="i">📖</span>Okuma</button>
  <button data-tab="listening"><span class="i">🎧</span>Dinleme</button>
+ <button data-tab="reading"><span class="i">📖</span>Okuma</button>
 </nav>
 <div class="toast" id="toast"></div>
+<script src="words.js"></script>
+<script src="phrases.js"></script>
 <script src="data.js"></script>
-<script>
-"use strict";
-// ---------- Veri ----------
-const WORDS = WORDS_RAW.trim().split("\n").map(l=>{const [w,m,e]=l.split("|");return {w:w.trim(),m:(m||"").trim(),e:(e||"").trim()}}).filter(x=>x.w);
-const DAY = 86400000;
-const INTERVALS = [0, 1, 2, 4, 7, 15, 30, 60]; // gün
-const KEY = "ingilizce-pratik-v1";
-const today = () => new Date().toLocaleDateString("sv"); // YYYY-MM-DD
-
-function defaults(){return {words:{}, phrases:{}, reading:{}, listening:{}, settings:{newPerDay:10, rate:0.85, voice:""}, daily:{date:"", newCount:0, reviews:0}, streak:{last:"", n:0}}}
-let S = defaults();
-try{ const raw = localStorage.getItem(KEY); if(raw){ S = Object.assign(defaults(), JSON.parse(raw)); S.settings = Object.assign(defaults().settings, S.settings||{}); } }catch(e){}
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
-function rollDay(){ if(S.daily.date!==today()){ S.daily={date:today(), newCount:0, reviews:0}; save(); } }
-function markActive(){
-  const t=today(); if(S.streak.last===t) return;
-  const y=new Date(Date.now()-DAY).toLocaleDateString("sv");
-  S.streak.n = (S.streak.last===y) ? S.streak.n+1 : 1; S.streak.last=t; save();
-}
-rollDay();
-
-// ---------- Yardımcılar ----------
-const $ = s => document.querySelector(s);
-const app = $("#app");
-const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),1600); }
-function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; }
-
-// ---------- Ses (Web Speech) ----------
-let VOICES = [];
-function loadVoices(){ if(!("speechSynthesis" in window)) return; VOICES = speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang)); }
-if("speechSynthesis" in window){ loadVoices(); speechSynthesis.onvoiceschanged = ()=>{ loadVoices(); if(cur.tab==="listening"||cur.tab==="home") render(); }; }
-const ACCENTS = {"en-US":"🇺🇸 Amerikan","en-GB":"🇬🇧 İngiliz","en-AU":"🇦🇺 Avustralya","en-IE":"🇮🇪 İrlanda","en-IN":"🇮🇳 Hint","en-ZA":"🇿🇦 Güney Afrika","en-NZ":"🇳🇿 Yeni Zelanda","en-CA":"🇨🇦 Kanada","en-SC":"🏴 İskoç"};
-const normLang = l => l.replace("_","-");
-function accentName(lang){ lang=normLang(lang); return ACCENTS[lang] || lang; }
-function pickVoice(){ return VOICES.find(v=>v.voiceURI===S.settings.voice) || VOICES.find(v=>normLang(v.lang)==="en-US") || VOICES[0] || null; }
-function secondVoice(v1){ if(!v1) return null; const same = VOICES.filter(v=>normLang(v.lang)===normLang(v1.lang) && v.voiceURI!==v1.voiceURI); return same[0] || null; }
-let _utt = null; // iOS'ta konuşma yarıda kesilmesin diye referansı tut
-function speak(text, opts={}){
-  if(!("speechSynthesis" in window)){ toast("Bu tarayıcı seslendirmeyi desteklemiyor"); return; }
-  const ss = window.speechSynthesis;
-  const u = new SpeechSynthesisUtterance(text);
-  const v = opts.voice || pickVoice(); if(v){ u.voice=v; u.lang=v.lang; } else u.lang="en-US";
-  u.rate = opts.rate || S.settings.rate; if(opts.pitch) u.pitch=opts.pitch;
-  if(opts.onend) u.onend = opts.onend;
-  u.onerror = e => {
-    const code = e && e.error || "bilinmiyor";
-    window.__lastSpeechError = code;
-    // Seçilen ses çalışmazsa (ör. internet gerektiren ses engelliyse) bir kez varsayılan sesle dene
-    if(!opts._retry && code!=="interrupted" && code!=="canceled"){ speak(text, Object.assign({}, opts, {voice:null, _retry:true, _noVoice:true})); return; }
-    if(code!=="interrupted" && code!=="canceled") toast("Ses hatası: "+code);
-    if(opts.onend) opts.onend();
-  };
-  if(opts._noVoice){ try{ u.voice=null; }catch(e){} u.lang="en-US"; }
-  _utt = u;
-  const go = () => { try{ ss.resume(); }catch(e){} ss.speak(u); };
-  // iOS Safari: cancel()'dan hemen sonra speak() çağrılınca ses kaybolabiliyor.
-  // Bir şey çalmıyorsa doğrudan konuş; çalıyorsa önce durdur, kısa bir ara ver.
-  if(!opts.queue && (ss.speaking || ss.pending)){ ss.cancel(); setTimeout(go, 150); }
-  else go();
-}
-function stopSpeak(){ if("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); }
-
-// ---------- Yönlendirme ----------
-let cur = {tab:"home", view:null, arg:null};
-function go(tab, view=null, arg=null){ stopSpeak(); cur={tab,view,arg}; render(); window.scrollTo(0,0); }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
-$("#backBtn").onclick=()=>go(cur.tab==="settings"?"home":cur.tab);
-function setHead(title, back){ $("#ttl").textContent=title; $("#backBtn").style.display=back?"":"none"; document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on", b.dataset.tab===cur.tab)); }
-function render(){
-  rollDay();
-  const r = {home:renderHome, words:renderWords, phrases:renderPhrases, reading:renderReading, listening:renderListening, settings:renderSettings}[cur.tab];
-  r();
-}
-
-// ---------- Kelime istatistikleri ----------
-function wordStats(){
-  let known=0, learning=0, due=0; const now=Date.now();
-  for(const x of WORDS){ const st=S.words[x.w]; if(!st) continue; if(st.k) known++; else { learning++; if(st.d<=now) due++; } }
-  const newLeft = Math.max(0, S.settings.newPerDay - S.daily.newCount);
-  const unseen = WORDS.length - known - learning;
-  return {known, learning, due, newLeft:Math.min(newLeft, unseen), unseen, total:WORDS.length};
-}
-
-// ---------- Ana sayfa ----------
-function renderHome(){
-  setHead("İngilizce Pratik");
-  const ws = wordStats();
-  const pLearned = Object.values(S.phrases).filter(Boolean).length;
-  const rDone = Object.keys(S.reading).length, lDone = Object.keys(S.listening).length;
-  const todayTodo = ws.due + ws.newLeft;
-  app.innerHTML = `
-   <div class="card">
-     <div class="row"><div style="flex:1"><h3>Bugün</h3><div class="mut sm">${todayTodo>0?`${ws.due} tekrar, ${ws.newLeft} yeni kelime seni bekliyor`:"Bugünkü kelimeleri bitirdin 🎉"}</div></div>
-     <div class="center"><b style="font-size:24px">🔥 ${S.streak.n||0}</b><div class="mut sm">gün seri</div></div></div>
-     <button class="btn block" style="margin-top:12px" id="startW" ${todayTodo?"":"disabled"}>Kelime çalışmasına başla</button>
-   </div>
-   <div class="grid">
-     <div class="stat"><b>${ws.known}</b><span>Bildiğim kelime</span></div>
-     <div class="stat"><b>${ws.learning}</b><span>Öğrenilen kelime</span></div>
-     <div class="stat"><b>${pLearned}/${PHRASES.length}</b><span>Öğrenilen kalıp</span></div>
-     <div class="stat"><b>${rDone+lDone}</b><span>Okuma + dinleme</span></div>
-   </div>
-   <div class="card" style="margin-top:12px">
-     <h3>Önerilen günlük düzen</h3>
-     <div class="sm">🚗 <b>Yolda:</b> Dinleme bölümünden bir diyaloğu 2–3 kez dinle, cümleleri sesli tekrarla.<br>🧠 <b>Akşam 10 dk:</b> Kelime tekrarları.<br>💬 <b>5 dk:</b> 3–4 yeni kalıp.<br>📖 <b>Haftada 2–3 kez:</b> Bir okuma metni.</div>
-   </div>
-   <button class="btn sec block" id="setB">⚙️ Ayarlar ve yedekleme</button>`;
-  $("#startW").onclick=()=>go("words","study");
-  $("#setB").onclick=()=>go("settings");
-}
-
-// ---------- Kelime ----------
-let session = null;
-function buildSession(){
-  const now=Date.now();
-  const due = shuffle(WORDS.filter(x=>{const st=S.words[x.w]; return st && !st.k && st.d<=now;}));
-  const ws = wordStats();
-  const fresh = WORDS.filter(x=>!S.words[x.w]).slice(0, ws.newLeft);
-  // yenileri tekrarların arasına serpiştir
-  const q=[...due]; fresh.forEach((x,i)=>q.splice(Math.min(q.length, i*2+1),0,x));
-  return {q, i:0, shown:false, done:0};
-}
-function renderWords(){
-  if(cur.view==="study") return renderStudy();
-  if(cur.view==="known") return renderWordList("known");
-  if(cur.view==="all") return renderWordList("all");
-  setHead("Kelime");
-  const ws = wordStats();
-  const pct = Math.round(ws.known/ws.total*100);
-  app.innerHTML = `
-   <div class="card">
-     <h3>Kelime havuzu: ${ws.total}</h3>
-     <div class="bar" style="margin:8px 0"><i style="width:${pct}%"></i></div>
-     <div class="sm mut">${ws.known} kelimeyi iyi biliyorsun · ${ws.learning} kelime öğreniliyor · ${ws.unseen} kelime henüz görülmedi</div>
-   </div>
-   <div class="card">
-     <div class="row"><div style="flex:1"><h3>Bugünkü çalışma</h3><div class="sm mut">${ws.due} tekrar · ${ws.newLeft} yeni kelime</div></div></div>
-     <button class="btn block" style="margin-top:10px" id="st" ${ws.due+ws.newLeft?"":"disabled"}>${ws.due+ws.newLeft?"Başla":"Bugünlük bitti ✓"}</button>
-     ${ws.due+ws.newLeft?"":`<button class="btn sec block" style="margin-top:8px" id="more">+10 yeni kelime daha</button>`}
-   </div>
-   <div class="list card">
-     <div class="item" id="kn"><span>✅</span><div class="t"><b>Bildiğim kelimeler</b><div class="sm mut">${ws.known} kelime</div></div><span class="mut">›</span></div>
-     <div class="item" id="al"><span>📚</span><div class="t"><b>Tüm kelimeler</b><div class="sm mut">Ara, dinle, durumunu gör</div></div><span class="mut">›</span></div>
-   </div>
-   <div class="card sm mut">Nasıl çalışır? Bir kelimeyi bildikçe daha seyrek karşına çıkar (1, 2, 4, 7, 15, 30, 60 gün sonra). Bilmediğin kelime aynı oturumda tekrar gelir. "Çok iyi biliyorum" dediğin kelimeler tekrarlardan çıkar ve listene eklenir.</div>`;
-  const st=$("#st"); if(st) st.onclick=()=>go("words","study");
-  const more=$("#more"); if(more) more.onclick=()=>{ S.daily.newCount=Math.max(0,S.daily.newCount-10); save(); go("words","study"); };
-  $("#kn").onclick=()=>go("words","known");
-  $("#al").onclick=()=>go("words","all");
-}
-function renderStudy(){
-  setHead("Kelime çalışması", true);
-  if(!session || cur.arg!=="cont"){ session=buildSession(); cur.arg="cont"; }
-  const s=session;
-  if(s.i>=s.q.length){
-    app.innerHTML=`<div class="card flash"><div style="font-size:48px">🎉</div><h2>Tebrikler!</h2><div class="mut">Bu oturumda ${s.done} kart çalıştın.</div><button class="btn block" id="bk">Kelime sayfasına dön</button></div>`;
-    $("#bk").onclick=()=>{session=null; go("words");}; return;
-  }
-  const x=s.q[s.i], st=S.words[x.w], isNew=!st;
-  app.innerHTML=`
-   <div class="row sm mut" style="margin-bottom:8px"><span style="flex:1">${s.i+1} / ${s.q.length}</span>${isNew?'<span class="tag">Yeni</span>':'<span class="tag ok">Tekrar</span>'}</div>
-   <div class="card flash">
-     <div class="row" style="justify-content:center"><span class="w">${esc(x.w)}</span><button class="spk" id="sw">🔊</button></div>
-     ${s.shown?`<div class="m">${esc(x.m)}</div><div class="row" style="justify-content:center"><span class="ex">${esc(x.e)}</span><button class="spk" id="se" style="width:34px;height:34px;font-size:15px">🔊</button></div>`:`<div class="mut sm">Anlamını hatırlamaya çalış, sonra kartı çevir.</div>`}
-   </div>
-   ${s.shown?`
-    <div class="btns3">
-     <button class="btn bad" id="b0">Bilmiyordum</button>
-     <button class="btn ok" id="b1">Bildim</button>
-    </div>
-    <button class="btn sec block" style="margin-top:8px" id="b2">✓ Çok iyi biliyorum (listeye ekle)</button>`
-   :`<button class="btn block" id="show">Anlamını göster</button>
-     <button class="btn sec block" style="margin-top:8px" id="b2">✓ Bu kelimeyi zaten çok iyi biliyorum</button>`}`;
-  $("#sw").onclick=()=>speak(x.w);
-  if(s.shown){ $("#se").onclick=()=>speak(x.e); }
-  if(!s.shown && !isNew) {}
-  const next=()=>{ s.done++; s.i++; markActive(); save(); render(); };
-  const countNew=()=>{ if(isNew) S.daily.newCount++; };
-  if($("#show")) $("#show").onclick=()=>{ s.shown=true; render(); speak(x.w); };
-  $("#b2").onclick=()=>{ countNew(); S.words[x.w]={b:(st?st.b:0), d:Date.now(), k:true}; s.shown=false; toast("Bildiğin kelimelere eklendi ✓"); next(); };
-  if(s.shown){
-    $("#b0").onclick=()=>{ countNew(); S.words[x.w]={b:0, d:Date.now()+10*60000, k:false, l:(st&&st.l||0)+1};
-      // aynı oturumda birkaç kart sonra tekrar göster
-      s.q.splice(Math.min(s.q.length, s.i+4), 0, x); s.shown=false; next(); };
-    $("#b1").onclick=()=>{ countNew(); const b=Math.min((st?st.b:0)+1, INTERVALS.length-1);
-      S.words[x.w]={b, d:Date.now()+INTERVALS[b]*DAY - 3600000, k:false, l:st&&st.l||0};
-      if(b>=INTERVALS.length-1) toast("Bu kelimeyi artık çok iyi biliyorsun!");
-      s.shown=false; next(); };
-  }
-}
-function statusOf(x){ const st=S.words[x.w]; if(!st) return ["Görülmedi",""]; if(st.k) return ["Biliyorum","ok"]; const days=Math.max(0,Math.ceil((st.d-Date.now())/DAY)); return [days?`${days} gün sonra`:"Bugün tekrar","" ]; }
-function renderWordList(kind){
-  setHead(kind==="known"?"Bildiğim kelimeler":"Tüm kelimeler", true);
-  const list = kind==="known" ? WORDS.filter(x=>S.words[x.w]&&S.words[x.w].k) : WORDS;
-  app.innerHTML=`
-   <div class="card"><b style="font-size:22px">${list.length}</b> <span class="mut">${kind==="known"?"kelimeyi çok iyi biliyorsun":"kelime"}</span>
-   <input type="search" id="q" placeholder="Kelime ya da anlam ara…" style="margin-top:10px"></div>
-   <div class="card list" id="ls"></div>`;
-  const draw=()=>{
-    const q=$("#q").value.trim().toLowerCase();
-    const f=list.filter(x=>!q||x.w.toLowerCase().includes(q)||x.m.toLowerCase().includes(q));
-    $("#ls").innerHTML = f.length? f.map((x,i)=>{const [s,c]=statusOf(x); return `<div class="item" data-i="${WORDS.indexOf(x)}"><button class="spk" data-sp="${WORDS.indexOf(x)}" style="width:34px;height:34px;font-size:15px">🔊</button><div class="t"><b>${esc(x.w)}</b> <span class="mut">— ${esc(x.m)}</span><div class="sm mut">${esc(x.e)}</div></div>${kind==="known"?`<button class="btn ghost sm" data-un="${WORDS.indexOf(x)}">Geri al</button>`:`<span class="tag ${c}">${s}</span>`}</div>`}).join("") : `<div class="mut center">${kind==="known"?"Henüz bu listede kelime yok. Çalışırken \"Çok iyi biliyorum\" dediğin kelimeler burada görünür.":"Sonuç yok."}</div>`;
-    $("#ls").querySelectorAll("[data-sp]").forEach(b=>b.onclick=e=>{e.stopPropagation(); speak(WORDS[b.dataset.sp].w);});
-    $("#ls").querySelectorAll("[data-un]").forEach(b=>b.onclick=e=>{e.stopPropagation(); const x=WORDS[b.dataset.un]; S.words[x.w]={b:0,d:Date.now(),k:false}; save(); toast("Tekrar listesine geri alındı"); renderWordList(kind);});
-    if(kind==="all") $("#ls").querySelectorAll(".item").forEach(it=>it.onclick=()=>{ const x=WORDS[it.dataset.i]; const st=S.words[x.w];
-      if(st&&st.k){ return; }
-      if(confirmMark(x)){ S.words[x.w]={b:(st?st.b:0),d:Date.now(),k:true}; save(); toast("Bildiğin kelimelere eklendi ✓"); draw(); } });
-  };
-  $("#q").oninput=draw; draw();
-}
-function confirmMark(x){ return window.confirm(`"${x.w}" kelimesini "çok iyi biliyorum" listesine ekleyeyim mi?`); }
-
-// ---------- Kalıplar ----------
-let phraseCards=null;
-function renderPhrases(){
-  if(cur.view==="practice") return renderPhrasePractice();
-  setHead("Kalıplar");
-  const cats=[...new Set(PHRASES.map(p=>p[0]))];
-  const learned=Object.values(S.phrases).filter(Boolean).length;
-  app.innerHTML=`
-   <div class="card"><div class="row"><div style="flex:1"><h3>${learned} / ${PHRASES.length} kalıp öğrenildi</h3><div class="bar" style="margin-top:6px"><i style="width:${Math.round(learned/PHRASES.length*100)}%"></i></div></div></div>
-   <button class="btn block" style="margin-top:12px" id="pp">Kartlarla çalış (Türkçe → İngilizce)</button></div>
-   ${cats.map(c=>`<div class="card"><h3>${esc(c)}</h3><div class="list">${PHRASES.map((p,i)=>p[0]!==c?"":`
-     <div class="item" style="cursor:default"><button class="spk" data-sp="${i}" style="width:34px;height:34px;font-size:15px">🔊</button>
-     <div class="t"><b>${esc(p[1])}</b> ${S.phrases[i]?'<span class="tag ok">✓</span>':''}<div class="sm">${esc(p[2])}</div><div class="sm mut"><i>${esc(p[3])}</i></div></div>
-     <button class="btn ghost sm" data-lr="${i}">${S.phrases[i]?"↺":"✓"}</button></div>`).join("")}</div></div>`).join("")}`;
-  $("#pp").onclick=()=>go("phrases","practice");
-  app.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>speak(PHRASES[b.dataset.sp][3]));
-  app.querySelectorAll("[data-lr]").forEach(b=>b.onclick=()=>{ const i=b.dataset.lr; S.phrases[i]=!S.phrases[i]; markActive(); save(); renderPhrases(); });
-}
-function renderPhrasePractice(){
-  setHead("Kalıp kartları", true);
-  if(!phraseCards || cur.arg!=="cont"){ const idx=PHRASES.map((_,i)=>i); const notL=shuffle(idx.filter(i=>!S.phrases[i])); const l=shuffle(idx.filter(i=>S.phrases[i])); phraseCards={q:[...notL,...l].slice(0,10), i:0, shown:false}; cur.arg="cont"; }
-  const s=phraseCards;
-  if(s.i>=s.q.length){ app.innerHTML=`<div class="card flash"><div style="font-size:48px">👏</div><h2>Bitti!</h2><button class="btn block" id="bk">Kalıplara dön</button><button class="btn sec block" id="ag">10 kart daha</button></div>`; $("#bk").onclick=()=>{phraseCards=null;go("phrases");}; $("#ag").onclick=()=>{phraseCards=null; cur.arg=null; render();}; return; }
-  const i=s.q[s.i], p=PHRASES[i];
-  app.innerHTML=`
-   <div class="sm mut" style="margin-bottom:8px">${s.i+1} / ${s.q.length} · ${esc(p[0])}</div>
-   <div class="card flash">
-     <div class="mut sm">İngilizcesi nedir?</div>
-     <div style="font-size:22px;font-weight:700">${esc(p[2])}</div>
-     ${s.shown?`<div class="m">${esc(p[1])}</div><div class="ex">${esc(p[3])}</div><div class="row" style="justify-content:center"><button class="spk" id="sp">🔊</button></div>`:`<div class="mut sm">Önce yüksek sesle söylemeyi dene.</div>`}
-   </div>
-   ${s.shown?`<div class="btns3"><button class="btn bad" id="no">Tekrar çalışayım</button><button class="btn ok" id="ok">Biliyorum ✓</button></div>`:`<button class="btn block" id="sh">Cevabı göster</button>`}`;
-  if(s.shown){ $("#sp").onclick=()=>speak(p[3]);
-    $("#no").onclick=()=>{ S.phrases[i]=false; s.q.push(i); s.shown=false; s.i++; save(); render(); };
-    $("#ok").onclick=()=>{ S.phrases[i]=true; s.shown=false; s.i++; markActive(); save(); render(); };
-  } else $("#sh").onclick=()=>{ s.shown=true; render(); speak(p[3]); };
-}
-
-// ---------- Quiz yardımcı ----------
-function quizHTML(qs, prefix){
-  return qs.map((q,qi)=>`<div class="q">${qi+1}. ${esc(q[0])}</div>${q[1].map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join("")}`).join("") + `<div id="${prefix}res" class="center" style="margin-top:12px"></div>`;
-}
-function bindQuiz(qs, prefix, onDone){
-  const ans={};
-  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-    const qi=+b.dataset.q, oi=+b.dataset.o; if(ans[qi]!==undefined) return; ans[qi]=oi;
-    app.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(x=>{ const o=+x.dataset.o; if(o===qs[qi][2]) x.classList.add("right"); else if(o===oi) x.classList.add("wrong"); });
-    if(Object.keys(ans).length===qs.length){ const sc=qs.filter((q,i)=>ans[i]===q[2]).length; $("#"+prefix+"res").innerHTML=`<h2>${sc} / ${qs.length} doğru ${sc===qs.length?"🎉":""}</h2>`; onDone(sc); }
-  });
-}
-
-// ---------- Okuma ----------
-function renderReading(){
-  if(cur.view==="read") return renderReadOne();
-  setHead("Okuma");
-  app.innerHTML=`<div class="card list">${READINGS.map(r=>{const sc=S.reading[r.id]; return `<div class="item" data-id="${r.id}"><span class="tag">${r.level}</span><div class="t"><b>${esc(r.title)}</b>${sc!==undefined?`<div class="sm mut">Son sonuç: ${sc}/${r.questions.length}</div>`:""}</div><span class="mut">›</span></div>`}).join("")}</div>
-  <div class="card sm mut">İpucu: Önce metni bir kez sesli dinle, sonra oku. Bilmediğin kelimeleri "Önemli kelimeler" bölümünde bulabilirsin.</div>`;
-  app.querySelectorAll(".item").forEach(it=>it.onclick=()=>go("reading","read",it.dataset.id));
-}
-function renderReadOne(){
-  const r=READINGS.find(x=>x.id===cur.arg); setHead(r.title, true);
-  app.innerHTML=`
-   <div class="card"><div class="row" style="margin-bottom:8px"><span class="tag">${r.level}</span><span style="flex:1"></span><button class="btn sec" id="pl">🔊 Dinle</button><button class="btn ghost" id="stp">■</button></div>
-   <div class="text">${esc(r.text)}</div></div>
-   <div class="card"><h3>Önemli kelimeler</h3>${r.glossary.map(g=>`<span class="chip"><b>${esc(g[0])}</b> = ${esc(g[1])}</span>`).join("")}</div>
-   <div class="card"><h3>Sorular</h3>${quizHTML(r.questions,"r")}</div>`;
-  $("#pl").onclick=()=>speak(r.text.replace(/\n+/g," "));
-  $("#stp").onclick=stopSpeak;
-  bindQuiz(r.questions,"r",sc=>{ S.reading[r.id]=sc; markActive(); save(); });
-}
-
-// ---------- Dinleme ----------
-function voiceSelectHTML(){
-  if(!VOICES.length) return `<div class="sm mut">Ses bulunamadı. iPhone'da Ayarlar › Erişilebilirlik › Seslendirilen İçerik › Sesler bölümünden İngilizce ses indirebilirsin.</div>`;
-  const cv=pickVoice();
-  const groups={}; VOICES.forEach(v=>{ (groups[normLang(v.lang)]=groups[normLang(v.lang)]||[]).push(v); });
-  return `<label class="set">Aksan / ses</label><select id="vs">${Object.keys(groups).sort().map(l=>`<optgroup label="${esc(accentName(l))}">${groups[l].map(v=>`<option value="${esc(v.voiceURI)}" ${cv&&v.voiceURI===cv.voiceURI?"selected":""}>${esc(v.name)}</option>`).join("")}</optgroup>`).join("")}</select>`;
-}
-function rateHTML(){
-  const rates=[[0.7,"Yavaş"],[0.85,"Orta"],[1,"Normal"]];
-  return `<label class="set">Hız</label><div class="seg" id="rt">${rates.map(([v,n])=>`<button data-r="${v}" class="${Math.abs(S.settings.rate-v)<0.01?"on":""}">${n}</button>`).join("")}</div>`;
-}
-function bindVoiceControls(rerender){
-  const vs=$("#vs"); if(vs) vs.onchange=()=>{ S.settings.voice=vs.value; save(); speak("Hello! This is how I sound."); };
-  const rt=$("#rt"); if(rt) rt.querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.settings.rate=+b.dataset.r; save(); rerender(); });
-}
-function renderListening(){
-  if(cur.view==="listen") return renderListenOne();
-  setHead("Dinleme");
-  const accents=[...new Set(VOICES.map(v=>normLang(v.lang)))];
-  app.innerHTML=`
-   <div class="card">${voiceSelectHTML()}${rateHTML()}
-    ${accents.length>1?`<div class="sm mut">Cihazında ${accents.length} farklı aksan var: ${accents.map(accentName).join(", ")}. Önce bir aksana alış, sonra diğerlerini dene.</div>`:""}</div>
-   <div class="card list">${LISTENINGS.map(l=>{const sc=S.listening[l.id]; return `<div class="item" data-id="${l.id}"><span class="tag">${l.level}</span><div class="t"><b>${esc(l.title)}</b>${sc!==undefined?`<div class="sm mut">Son sonuç: ${sc}/${l.questions.length}</div>`:""}</div><span class="mut">›</span></div>`}).join("")}</div>
-   <div class="card sm mut"><b>Nasıl çalışmalı?</b><br>1) Metni gizli tutup 2 kez dinle. 2) Soruları cevapla. 3) Metni aç, kaçırdığın yerleri bul. 4) Her cümleyi tek tek dinleyip sesli tekrarla (shadowing).</div>`;
-  bindVoiceControls(renderListening);
-  app.querySelectorAll(".item").forEach(it=>it.onclick=()=>go("listening","listen",it.dataset.id));
-}
-let playing=false;
-function renderListenOne(){
-  const L=LISTENINGS.find(x=>x.id===cur.arg); setHead(L.title, true);
-  const hidden = cur.hide!==false;
-  app.innerHTML=`
-   <div class="card">
-    <div class="row"><span class="tag">${L.level}</span><span style="flex:1"></span></div>
-    <div class="row" style="margin-top:10px"><button class="btn" id="pa" style="flex:1">▶ Tümünü dinle</button><button class="btn sec" id="st">■ Durdur</button></div>
-    ${rateHTML()}
-   </div>
-   <div class="card">
-    <div class="row"><h3 style="flex:1;margin:0">Metin</h3><button class="btn ghost sm" id="tg">${hidden?"👁 Metni göster":"🙈 Metni gizle"}</button></div>
-    <div class="${hidden?"blur":""}" id="lines">${L.lines.map((ln,i)=>`<div class="line" data-i="${i}"><span class="who ${ln[0]?"b":""}">${ln[0]?"B":"A"}</span><span class="tx">${esc(ln[1])}</span><button class="spk" data-p="${i}" style="width:34px;height:34px;font-size:15px">▶</button></div>`).join("")}</div>
-    <div class="sm mut" style="margin-top:6px">Tek bir cümleyi dinlemek için ▶'e bas, sonra sesli tekrarla. Gizliyken cümleye dokunursan sadece o cümle görünür.</div>
-   </div>
-   <div class="card"><h3>Sorular</h3>${quizHTML(L.questions,"l")}</div>`;
-  const v1=pickVoice(), v2=secondVoice(v1);
-  const vo = sp => sp ? (v2? {voice:v2}:{voice:v1, pitch:0.75}) : {voice:v1, pitch:1.1};
-  const hl = i => app.querySelectorAll(".line").forEach(x=>x.classList.toggle("playing", +x.dataset.i===i));
-  const playFrom = i => { if(!playing || i>=L.lines.length){ playing=false; hl(-1); return; } hl(i); const ln=L.lines[i]; speak(ln[1], Object.assign({queue:true, onend:()=>setTimeout(()=>playFrom(i+1),350)}, vo(ln[0]))); };
-  $("#pa").onclick=()=>{ stopSpeak(); playing=true; markActive(); playFrom(0); };
-  $("#st").onclick=()=>{ playing=false; stopSpeak(); hl(-1); };
-  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ playing=false; const i=+b.dataset.p; hl(i); speak(L.lines[i][1], Object.assign({onend:()=>hl(-1)}, vo(L.lines[i][0]))); });
-  app.querySelectorAll(".blur .tx").forEach(t=>t.onclick=()=>t.classList.toggle("show"));
-  $("#tg").onclick=()=>{ playing=false; stopSpeak(); cur.hide=!hidden; renderListenOne(); };
-  bindVoiceControls(()=>{ playing=false; stopSpeak(); renderListenOne(); });
-  bindQuiz(L.questions,"l",sc=>{ S.listening[L.id]=sc; markActive(); save(); });
-}
-
-// ---------- Ayarlar ----------
-function renderSettings(){
-  setHead("Ayarlar", true);
-  app.innerHTML=`
-   <div class="card">
-    <label class="set">Günlük yeni kelime sayısı</label>
-    <div class="seg" id="np">${[5,10,15,20].map(n=>`<button data-n="${n}" class="${S.settings.newPerDay===n?"on":""}">${n}</button>`).join("")}</div>
-    ${voiceSelectHTML()}${rateHTML()}
-   </div>
-   <div class="card">
-    <h3>Ses testi</h3>
-    <div class="sm mut">Ses gelmiyorsa bu testi çalıştır ve sonucu bana ilet.</div>
-    <button class="btn sec block" style="margin-top:10px" id="dt">🔊 Ses testini başlat</button>
-    <pre id="dto" class="sm" style="white-space:pre-wrap;margin:10px 0 0"></pre>
-   </div>
-   <div class="card">
-    <h3>Yedekleme</h3>
-    <div class="sm mut">İlerlemen bu cihazda, bu tarayıcıda saklanır. Telefon değiştirirsen ya da tarayıcı verilerini silersen kaybolmaması için ara sıra yedek al.</div>
-    <button class="btn sec block" style="margin-top:10px" id="ex">⬇️ Yedeği indir</button>
-    <label class="btn sec block center" style="margin-top:8px;display:block">⬆️ Yedeği yükle<input type="file" id="im" accept="application/json,.json" style="display:none"></label>
-    <button class="btn ghost block" style="margin-top:8px;color:var(--bad)" id="rs">Tüm ilerlemeyi sıfırla</button>
-   </div>
-   <div class="card sm mut">İpucu: Safari'de Paylaş › "Ana Ekrana Ekle" ile uygulamayı telefonuna simge olarak ekleyebilirsin.</div>`;
-  $("#np").querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.settings.newPerDay=+b.dataset.n; save(); renderSettings(); });
-  bindVoiceControls(renderSettings);
-  $("#dt").onclick=()=>{
-    const out=$("#dto"); const log=m=>{ out.textContent+=m+"\n"; };
-    out.textContent="";
-    const ok="speechSynthesis" in window;
-    log("Tarayıcı: "+navigator.userAgent.replace(/^Mozilla\/5\.0 /,""));
-    log("Seslendirme desteği: "+(ok?"var":"YOK"));
-    if(!ok) return;
-    const all=speechSynthesis.getVoices();
-    log("Toplam ses: "+all.length+" · İngilizce ses: "+VOICES.length);
-    const v=pickVoice(); log("Seçili ses: "+(v?`${v.name} (${v.lang}${v.localService===false?", internet gerekir":""})`:"yok"));
-    const u=new SpeechSynthesisUtterance("Hello, can you hear me?"); u.lang="en-US";
-    const t0=Date.now(); let started=false;
-    u.onstart=()=>{started=true; log("✓ Ses başladı");};
-    u.onend=()=>log("✓ Ses bitti ("+(Date.now()-t0)+" ms)");
-    u.onerror=e=>log("✗ Hata: "+(e.error||"bilinmiyor"));
-    _utt=u; try{ speechSynthesis.cancel(); }catch(e){}
-    try{ speechSynthesis.resume(); }catch(e){}
-    speechSynthesis.speak(u);
-    setTimeout(()=>{ if(!started) log("✗ 3 saniyede ses başlamadı. speaking="+speechSynthesis.speaking+" pending="+speechSynthesis.pending+" paused="+speechSynthesis.paused); },3000);
-  };
-  $("#ex").onclick=()=>{ const blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`ingilizce-yedek-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); };
-  $("#im").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d.words) throw 0; S=Object.assign(defaults(), d); save(); toast("Yedek yüklendi ✓"); renderSettings(); }catch(err){ toast("Dosya okunamadı"); } }; rd.readAsText(f); };
-  $("#rs").onclick=()=>{ if(confirm("Tüm ilerlemen silinecek. Emin misin?")){ S=defaults(); save(); toast("Sıfırlandı"); go("home"); } };
-}
-
-render();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
