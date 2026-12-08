@@ -129,7 +129,16 @@ function speak(text, opts={}){
   const u = new SpeechSynthesisUtterance(text);
   const v = opts.voice || pickVoice(); if(v){ u.voice=v; u.lang=v.lang; } else u.lang="en-US";
   u.rate = opts.rate || S.settings.rate; if(opts.pitch) u.pitch=opts.pitch;
-  if(opts.onend) u.onend = opts.onend; u.onerror = opts.onend || null;
+  if(opts.onend) u.onend = opts.onend;
+  u.onerror = e => {
+    const code = e && e.error || "bilinmiyor";
+    window.__lastSpeechError = code;
+    // Seçilen ses çalışmazsa (ör. internet gerektiren ses engelliyse) bir kez varsayılan sesle dene
+    if(!opts._retry && code!=="interrupted" && code!=="canceled"){ speak(text, Object.assign({}, opts, {voice:null, _retry:true, _noVoice:true})); return; }
+    if(code!=="interrupted" && code!=="canceled") toast("Ses hatası: "+code);
+    if(opts.onend) opts.onend();
+  };
+  if(opts._noVoice){ try{ u.voice=null; }catch(e){} u.lang="en-US"; }
   _utt = u;
   const go = () => { try{ ss.resume(); }catch(e){} ss.speak(u); };
   // iOS Safari: cancel()'dan hemen sonra speak() çağrılınca ses kaybolabiliyor.
@@ -426,6 +435,12 @@ function renderSettings(){
     ${voiceSelectHTML()}${rateHTML()}
    </div>
    <div class="card">
+    <h3>Ses testi</h3>
+    <div class="sm mut">Ses gelmiyorsa bu testi çalıştır ve sonucu bana ilet.</div>
+    <button class="btn sec block" style="margin-top:10px" id="dt">🔊 Ses testini başlat</button>
+    <pre id="dto" class="sm" style="white-space:pre-wrap;margin:10px 0 0"></pre>
+   </div>
+   <div class="card">
     <h3>Yedekleme</h3>
     <div class="sm mut">İlerlemen bu cihazda, bu tarayıcıda saklanır. Telefon değiştirirsen ya da tarayıcı verilerini silersen kaybolmaması için ara sıra yedek al.</div>
     <button class="btn sec block" style="margin-top:10px" id="ex">⬇️ Yedeği indir</button>
@@ -435,6 +450,26 @@ function renderSettings(){
    <div class="card sm mut">İpucu: Safari'de Paylaş › "Ana Ekrana Ekle" ile uygulamayı telefonuna simge olarak ekleyebilirsin.</div>`;
   $("#np").querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.settings.newPerDay=+b.dataset.n; save(); renderSettings(); });
   bindVoiceControls(renderSettings);
+  $("#dt").onclick=()=>{
+    const out=$("#dto"); const log=m=>{ out.textContent+=m+"\n"; };
+    out.textContent="";
+    const ok="speechSynthesis" in window;
+    log("Tarayıcı: "+navigator.userAgent.replace(/^Mozilla\/5\.0 /,""));
+    log("Seslendirme desteği: "+(ok?"var":"YOK"));
+    if(!ok) return;
+    const all=speechSynthesis.getVoices();
+    log("Toplam ses: "+all.length+" · İngilizce ses: "+VOICES.length);
+    const v=pickVoice(); log("Seçili ses: "+(v?`${v.name} (${v.lang}${v.localService===false?", internet gerekir":""})`:"yok"));
+    const u=new SpeechSynthesisUtterance("Hello, can you hear me?"); u.lang="en-US";
+    const t0=Date.now(); let started=false;
+    u.onstart=()=>{started=true; log("✓ Ses başladı");};
+    u.onend=()=>log("✓ Ses bitti ("+(Date.now()-t0)+" ms)");
+    u.onerror=e=>log("✗ Hata: "+(e.error||"bilinmiyor"));
+    _utt=u; try{ speechSynthesis.cancel(); }catch(e){}
+    try{ speechSynthesis.resume(); }catch(e){}
+    speechSynthesis.speak(u);
+    setTimeout(()=>{ if(!started) log("✗ 3 saniyede ses başlamadı. speaking="+speechSynthesis.speaking+" pending="+speechSynthesis.pending+" paused="+speechSynthesis.paused); },3000);
+  };
   $("#ex").onclick=()=>{ const blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`ingilizce-yedek-${today()}.json`; document.body.appendChild(a); a.click(); a.remove(); };
   $("#im").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ const d=JSON.parse(rd.result); if(!d.words) throw 0; S=Object.assign(defaults(), d); save(); toast("Yedek yüklendi ✓"); renderSettings(); }catch(err){ toast("Dosya okunamadı"); } }; rd.readAsText(f); };
   $("#rs").onclick=()=>{ if(confirm("Tüm ilerlemen silinecek. Emin misin?")){ S=defaults(); save(); toast("Sıfırlandı"); go("home"); } };
